@@ -1,0 +1,5 @@
+# Publish only the website — ignore everything else in this folder
+*
+!index.html
+!README.md
+!.gitignore

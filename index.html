@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administration Systèmes — Révision Examen · iTeam</title>
+<style>
+:root{
+  --bg:#000000;
+  --bg-elev:#1c1c1e;
+  --bg-elev2:#2c2c2e;
+  --card:rgba(28,28,30,.72);
+  --card-solid:#1c1c1e;
+  --hair:rgba(255,255,255,.10);
+  --hair-strong:rgba(255,255,255,.16);
+  --text:#f5f5f7;
+  --text-2:#aeaeb2;
+  --text-3:#8e8e93;
+  --accent:#0a84ff;
+  --accent-2:#64d2ff;
+  --green:#30d158;
+  --red:#ff453a;
+  --orange:#ff9f0a;
+  --purple:#bf5af2;
+  --pink:#ff375f;
+  --yellow:#ffd60a;
+  --teal:#40c8e0;
+  --indigo:#5e5ce6;
+  --code-bg:#16161a;
+  --nav-bg:rgba(0,0,0,.62);
+  --shadow:0 12px 40px rgba(0,0,0,.55);
+  --radius:22px;
+}
+[data-theme="light"]{
+  --bg:#f2f2f7;
+  --bg-elev:#ffffff;
+  --bg-elev2:#ffffff;
+  --card:rgba(255,255,255,.78);
+  --card-solid:#ffffff;
+  --hair:rgba(0,0,0,.10);
+  --hair-strong:rgba(0,0,0,.14);
+  --text:#1d1d1f;
+  --text-2:#3a3a3c;
+  --text-3:#6e6e73;
+  --accent:#007aff;
+  --accent-2:#0071e3;
+  --green:#28a745;
+  --red:#ff3b30;
+  --orange:#ff9500;
+  --purple:#af52de;
+  --pink:#ff2d55;
+  --yellow:#cc9a00;
+  --teal:#00b3c4;
+  --indigo:#5856d6;
+  --code-bg:#f5f5f7;
+  --nav-bg:rgba(255,255,255,.72);
+  --shadow:0 10px 36px rgba(0,0,0,.12);
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  transition:background .4s ease,color .4s ease;
+  overflow-x:hidden;
+}
+/* Ambient gradient blobs */
+.ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.ambient span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45}
+.ambient .b1{width:480px;height:480px;background:radial-gradient(circle,#0a84ff,transparent 70%);top:-120px;left:-80px}
+.ambient .b2{width:420px;height:420px;background:radial-gradient(circle,#bf5af2,transparent 70%);top:30%;right:-120px;opacity:.30}
+.ambient .b3{width:520px;height:520px;background:radial-gradient(circle,#30d158,transparent 70%);bottom:-160px;left:30%;opacity:.22}
+[data-theme="light"] .ambient span{opacity:.28}
+
+a{color:var(--accent);text-decoration:none}
+
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:var(--nav-bg);
+  backdrop-filter:saturate(180%) blur(24px);
+  -webkit-backdrop-filter:saturate(180%) blur(24px);
+  border-bottom:1px solid var(--hair);
+}
+.nav-inner{max-width:1120px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;white-space:nowrap}
+.brand .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--purple));display:grid;place-items:center;color:#fff;font-size:14px;font-weight:700}
+.nav-links{display:flex;gap:4px;margin-left:6px;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  color:var(--text-2);font-size:13.5px;font-weight:500;
+  padding:7px 13px;border-radius:980px;white-space:nowrap;transition:.2s;
+}
+.nav-links a:hover{color:var(--text);background:var(--hair)}
+.nav-spacer{flex:1}
+.theme-toggle{
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  background:var(--hair);border:1px solid var(--hair-strong);
+  border-radius:980px;padding:6px;
+}
+.theme-toggle button{
+  border:0;background:transparent;color:var(--text-3);cursor:pointer;
+  width:30px;height:26px;border-radius:980px;display:grid;place-items:center;font-size:14px;transition:.2s;
+}
+.theme-toggle button.active{background:var(--card-solid);color:var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+
+/* LAYOUT */
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:64px 0 8px;scroll-margin-top:78px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.sec-kicker{font-size:13px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+h1,h2,h3,h4{letter-spacing:-.02em;line-height:1.12}
+.sec-title{font-size:clamp(26px,4vw,38px);font-weight:700;margin:2px 0 10px}
+.sec-sub{color:var(--text-2);font-size:16.5px;max-width:760px;margin-bottom:26px}
+
+/* HERO */
+.hero{padding:74px 0 30px;text-align:center}
+.hero .eyebrow{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--hair);padding:7px 15px;border-radius:980px;border:1px solid var(--hair-strong);margin-bottom:22px}
+.hero h1{font-size:clamp(38px,7vw,72px);font-weight:700;letter-spacing:-.03em;background:linear-gradient(180deg,var(--text),var(--text-3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lead{font-size:clamp(17px,2.4vw,21px);color:var(--text-2);max-width:680px;margin:18px auto 0}
+.hero .meta{margin-top:14px;color:var(--text-3);font-size:14.5px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:inherit;font-weight:600;font-size:15px;
+  padding:12px 22px;border-radius:980px;border:1px solid transparent;transition:.22s;text-decoration:none;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-ghost{background:var(--hair);color:var(--text);border-color:var(--hair-strong)}
+.btn-ghost:hover{background:var(--hair-strong);transform:translateY(-1px)}
+
+/* STAT STRIP */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:50px}
+.stat{background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--hair);border-radius:var(--radius);padding:22px;text-align:center}
+.stat .n{font-size:30px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat .l{font-size:13px;color:var(--text-3);margin-top:3px}
+
+/* CARDS / CHAPTERS */
+.cards{display:grid;gap:18px}
+.chapter{
+  background:var(--card);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid var(--hair);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+}
+.chapter-head{display:flex;align-items:center;gap:16px;padding:22px 24px;cursor:pointer;user-select:none}
+.chapter-badge{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:22px;font-weight:700;color:#fff}
+.chapter-head h3{font-size:20px;font-weight:650}
+.chapter-head .ct-sub{font-size:13.5px;color:var(--text-3);margin-top:2px;font-weight:500}
+.chev{margin-left:auto;color:var(--text-3);transition:transform .3s ease;font-size:15px}
+.chapter.open .chev{transform:rotate(90deg)}
+.chapter-body{display:none;padding:2px 24px 26px;border-top:1px solid var(--hair)}
+.chapter.open .chapter-body{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.chapter-body h4{font-size:16px;margin:22px 0 8px;color:var(--text);display:flex;align-items:center;gap:8px}
+.chapter-body h4::before{content:"";width:4px;height:16px;border-radius:3px;background:var(--accent);display:inline-block}
+.chapter-body p{color:var(--text-2);margin:8px 0;font-size:15.3px}
+.chapter-body ul{margin:8px 0 8px 4px;padding-left:18px}
+.chapter-body li{color:var(--text-2);margin:5px 0;font-size:15.3px}
+.chapter-body strong{color:var(--text);font-weight:650}
+code,kbd{font-family:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+code{background:var(--code-bg);border:1px solid var(--hair);padding:1.5px 7px;border-radius:7px;color:var(--accent-2);white-space:nowrap}
+[data-theme="light"] code{color:#0b5fb3}
+kbd{background:var(--bg-elev2);border:1px solid var(--hair-strong);border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--text)}
+pre{background:var(--code-bg);border:1px solid var(--hair);border-radius:14px;padding:16px 18px;overflow-x:auto;margin:12px 0}
+pre code{background:none;border:0;padding:0;color:var(--text);white-space:pre;display:block;line-height:1.7}
+.note{background:linear-gradient(180deg,var(--hair),transparent);border:1px solid var(--hair);border-left:3px solid var(--orange);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:14.5px;color:var(--text-2)}
+.note b{color:var(--orange)}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.3px;overflow:hidden;border-radius:12px;border:1px solid var(--hair)}
+.tbl th,.tbl td{padding:9px 13px;text-align:left;border-bottom:1px solid var(--hair)}
+.tbl th{background:var(--hair);color:var(--text);font-weight:600;font-size:13px}
+.tbl td{color:var(--text-2)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td code{font-size:.86em}
+
+/* generic content card */
+.panel{background:var(--card);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--hair);border-radius:var(--radius);box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+<div class="ambient"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="logo">⌘</span><span>Admin Systèmes</span></div>
+    <div class="nav-links">
+      <a href="#resume">Résumé</a>
+      <a href="#fiches">Fiches</a>
+      <a href="#qcm">QCM</a>
+      <a href="#exercices">Exercices</a>
+      <a href="#examens">Examens</a>
+    </div>
+    <div class="nav-spacer"></div>
+    <div class="theme-toggle" role="group" aria-label="Thème">
+      <button id="tDark" class="active" title="Mode sombre" aria-label="Mode sombre">☾</button>
+      <button id="tLight" title="Mode clair" aria-label="Mode clair">☀</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <span class="eyebrow">iTeam University · 1ʳᵉ année ingénieur</span>
+  <h1>Administration Systèmes</h1>
+  <p class="lead">Tout le cours GNU/Linux résumé, des fiches de révision, un QCM interactif et des exercices corrigés — pour réviser l'examen sereinement.</p>
+  <p class="meta">UNIX / Linux · Bash · 7 chapitres · révision complète</p>
+  <div class="hero-cta">
+    <a href="#resume" class="btn btn-primary">Commencer le résumé →</a>
+    <a href="#qcm" class="btn btn-ghost">⚡ Tester mes connaissances</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">7</div><div class="l">Chapitres</div></div>
+    <div class="stat"><div class="n">60</div><div class="l">Questions QCM</div></div>
+    <div class="stat"><div class="n">40+</div><div class="l">Fiches express</div></div>
+    <div class="stat"><div class="n">12</div><div class="l">Exercices corrigés</div></div>
+  </div>
+</header>
+
+<!-- ================= RÉSUMÉ ================= -->
+<section id="resume" class="wrap">
+  <div class="sec-head"><span class="sec-kicker">Partie 1</span></div>
+  <h2 class="sec-title">Le cours, chapitre par chapitre</h2>
+  <p class="sec-sub">Clique sur un chapitre pour le déplier. Chaque section reprend l'essentiel à connaître, avec les commandes et les pièges classiques de l'examen.</p>
+  <div class="cards" id="chapters">
+
+    <!-- CH 0 -->
+    <article class="chapter open">
+      <div class="chapter-head"><div class="chapter-badge" style="background:linear-gradient(135deg,#8e8e93,#636366)">0</div>
+        <div><h3>Logiciel libre, open source & propriétaire</h3><div class="ct-sub">Notions de base · licences · installation</div></div>
+        <span class="chev">▶</span>
+      </div>
+      <div class="chapter-body">
+        <h4>Les trois familles de logiciels</h4>
+        <p>Un <strong>logiciel propriétaire</strong> (code source fermé) appartient exclusivement à son éditeur : le code n'est pas accessible, l'utilisateur ne peut ni le lire ni le modifier, et il est généralement payant. Exemple d'OS propriétaire de type Unix : <strong>UNIX</strong>.</p>
+        <p>Un logiciel <strong>open source</strong> a son code source librement accessible : il peut être utilisé, modifié et partagé. Un logiciel <strong>libre</strong> va plus loin : il garantit 4 libertés fondamentales.</p>
+        <h4>Les 4 libertés du logiciel libre</h4>
+        <ul>
+          <li><strong>Liberté 0</strong> — exécuter le programme, pour tous les usages.</li>
+          <li><strong>Liberté 1</strong> — étudier le fonctionnement et l'adapter (⇒ accès au code source nécessaire).</li>
+          <li><strong>Liberté 2</strong> — redistribuer des copies pour aider autrui.</li>
+          <li><strong>Liberté 3</strong> — améliorer le programme et publier les améliorations (⇒ accès au code source).</li>
+        </ul>
+        <div class="note"><b>À retenir :</b> un logiciel libre est <b>forcément</b> open source, mais un logiciel open source n'est <b>pas forcément</b> libre (il peut imposer des restrictions). Libre ≠ gratuit. Exemple d'OS libre : <strong>GNU/Linux</strong>.</div>
+        <h4>Installer Linux (4 solutions)</h4>
+        <p>Installation native · <strong>machine virtuelle</strong> (VMware Workstation Pro + image ISO Ubuntu 22.04 LTS) · clé USB bootable (Rufus) · Linux en ligne (CoCalc).</p>
+      </div>
+    </article>
+
+    <!-- CH 1 -->
+    <article class="chapter">
+      <div class="chapter-head"><div class="chapter-badge" style="background:linear-gradient(135deg,#0a84ff,#5e5ce6)">1</div>
+        <div><h3>Présentation de GNU/Linux</h3><div class="ct-sub">Histoire · libre · distributions · usages</div></div>
+        <span class="chev">▶</span>
+      </div>
+      <div class="chapter-body">
+        <h4>Définition</h4>
+        <p>GNU/Linux est un système d'exploitation <strong>Libre</strong>, <strong>multitâche</strong>, <strong>multi-plateformes</strong>, <strong>multi-utilisateurs</strong> et de <strong>type Unix</strong>.</p>
+        <h4>GNU/Linux ou Linux ?</h4>
+        <ul>
+          <li><strong>GNU</strong> — projet initié par <strong>Richard Stallman en 1983</strong> (acronyme récursif : <em>GNU's Not Unix</em>). Objectif : créer un OS complet et libre. Au début des années 90, il avait tout… sauf l'élément le plus important : le <strong>noyau</strong>.</li>
+          <li><strong>Linux</strong> — le <strong>noyau</strong>, initié par <strong>Linus Torvalds en 1991</strong> (étudiant finlandais, université d'Helsinki, qui apprenait sur Minix). Annoncé en version 0.02 le 5 octobre 1991. Nom initial « Freax » (freak + Unix) → « Linux » à cause d'une faute de frappe.</li>
+        </ul>
+        <p>GNU/Linux = logiciels du projet GNU + noyau Linux + de nombreux logiciels libres (KDE 1996, GNOME 1997, Mozilla 1998, OpenOffice 2000…).</p>
+        <h4>Interopérabilité</h4>
+        <div class="note"><b>Équation clé :</b> Interopérabilité = <b>protocoles standards + formats ouverts</b>. Les logiciels libres la favorisent.</div>
+        <h4>Distributions</h4>
+        <p>Pour l'utilisateur final, GNU/Linux se présente sous forme d'une <strong>distribution</strong> = solution prête à installer (noyau + outils d'install/admin + logiciels). Anciennes : <strong>Debian (1993)</strong>, <strong>RedHat (1994)</strong>. Célèbres : <strong>Fedora (2003, dérivée de RedHat)</strong>, <strong>Ubuntu (2004, dérivée de Debian)</strong>.</p>
+        <h4>Domaines d'utilisation</h4>
+        <p>Serveurs (Apache → pile <strong>LAMP</strong> : Linux/Apache/MySQL/PHP), postes de travail (GNOME, KDE, LibreOffice, Firefox, VLC, GIMP), sécurité réseau (routeurs, pare-feu), superordinateurs, grappes (clusters) et systèmes embarqués.</p>
+      </div>
+    </article>
+
+    <!-- CH 2 -->
+    <article class="chapter">
+      <div class="chapter-head"><div class="chapter-badge" style="background:linear-gradient(135deg,#30d158,#40c8e0)">2</div>
+        <div><h3>Commandes GNU/Linux</h3><div class="ct-sub">Shell · prompt · syntaxe · aide</div></div>
+        <span class="chev">▶</span>
+      </div>
+      <div class="chapter-body">
+        <h4>Le Shell et le prompt</h4>
+        <p>Les commandes sont exécutées par un <strong>interpréteur de commandes</strong> appelé <strong>Shell</strong>. Le <strong>prompt</strong> (invite) indique qu'il est prêt. Forme générale : <code>utilisateur@poste:repertoire$</code>. Il se termine par <code>$</code> pour un utilisateur normal et par <code>#</code> pour le <strong>super-utilisateur (root)</strong>.</p>
+        <h4>Syntaxe d'une commande</h4>
+        <pre><code>nom-de-commande [option(s)] [argument(s)]</code></pre>
+        <p>Le nom est <strong>obligatoire</strong> ; 0 ou plusieurs options et arguments. Les options commencent par <code>-</code> et peuvent être regroupées : <code>ls -a -l</code> ≡ <code>ls -al</code>. Les arguments sont souvent un <strong>chemin</strong> (relatif ou absolu).</p>
+        <h4>Types de commandes</h4>
+        <ul>
+          <li><strong>Externes</strong> — un fichier programme ; créent un nouveau processus.</li>
+          <li><strong>Internes</strong> — programmées dans le shell ; exécutées par le shell lui-même.</li>
+          <li><strong>Alias</strong> — renomment les précédentes. Connaître le type : <code>type commande</code>.</li>
+        </ul>
+        <h4>Les interpréteurs disponibles</h4>
+        <p><code>/bin/sh</code> (bourne), <strong><code>/bin/bash</code> (bourne again — défaut)</strong>, <code>/bin/ksh</code>, <code>/bin/csh</code>, <code>/bin/tcsh</code>… La liste est dans <code>/etc/shells</code>.</p>
+        <h4>Obtenir de l'aide</h4>
+        <p><code>commande --help</code> (aide courte) · <code>help commandeInterne</code> · <code>man commande</code> (manuel détaillé, on quitte avec <kbd>q</kbd>).</p>
+      </div>
+    </article>
+
+    <!-- CH 3 -->
+    <article class="chapter">
+      <div class="chapter-head"><div class="chapter-badge" style="background:linear-gradient(135deg,#ff9f0a,#ff453a)">3</div>
+        <div><h3>Gestion des fichiers</h3><div class="ct-sub">Arborescence · commandes · jokers · redirections · filtres</div></div>
+        <span class="chev">▶</span>
+      </div>
+      <div class="chapter-body">
+        <h4>Système de fichiers</h4>
+        <p>Le <strong>FS</strong> définit l'organisation des données sur le support. GNU/Linux est <strong>entièrement orienté fichiers</strong> : <em>tout est fichier</em> (données, périphériques, sockets…). Il est <strong>hiérarchique</strong>, en arborescence à partir de la racine <code>/</code>. Évolution : ext (1992) → ext2 (1993) → <strong>ext3 (2001, ajoute la journalisation)</strong> → ext4 (2008) → BtrFS.</p>
+        <h4>Arborescence standard</h4>
+        <table class="tbl">
+          <tr><th>Répertoire</th><th>Contenu</th></tr>
+          <tr><td><code>/bin</code></td><td>Commandes essentielles (binaires)</td></tr>
+          <tr><td><code>/sbin</code></td><td>Commandes d'administration</td></tr>
+          <tr><td><code>/boot</code></td><td>Noyau + fichiers de démarrage</td></tr>
+          <tr><td><code>/dev</code></td><td>Fichiers spéciaux (périphériques)</td></tr>
+          <tr><td><code>/etc</code></td><td>Fichiers de configuration</td></tr>
+          <tr><td><code>/home</code></td><td>Répertoires personnels des utilisateurs</td></tr>
+          <tr><td><code>/root</code></td><td>Répertoire personnel de root</td></tr>
+          <tr><td><code>/tmp</code></td><td>Fichiers temporaires</td></tr>
+          <tr><td><code>/var</code></td><td>Données variables (logs dans <code>/var/log</code>)</td></tr>
+          <tr><td><code>/proc</code></td><td>Image du système (<code>/proc/kcore</code> = image RAM)</td></tr>
+        </table>
+        <h4>Types de fichiers & chemins</h4>
+        <p>Fichiers <strong>ordinaires</strong> (données), <strong>répertoires</strong> (liste de fichiers), <strong>spéciaux</strong> (périphériques, dans <code>/dev</code>). Chemin <strong>absolu</strong> = depuis <code>/</code> ; <strong>relatif</strong> = depuis le répertoire courant. <code>.</code> = courant, <code>..</code> = parent, <code>~</code> = home de l'utilisateur. Nom : jusqu'à 255 caractères, sensible à la <strong>casse</strong>.</p>
+        <h4>Commandes de base</h4>
+        <table class="tbl">
+          <tr><th>Commande</th><th>Rôle</th></tr>
+          <tr><td><code>pwd</code></td><td>Afficher le répertoire courant</td></tr>
+          <tr><td><code>cd chemin</code></td><td>Changer de répertoire</td></tr>
+          <tr><td><code>ls / file</code></td><td>Lister / type d'un fichier</td></tr>
+          <tr><td><code>touch / mkdir</code></td><td>Créer fichier vide / répertoire</td></tr>
+          <tr><td><code>rm / rmdir</code></td><td>Supprimer fichier / répertoire vide</td></tr>
+          <tr><td><code>cp / mv</code></td><td>Copier / déplacer-renommer</td></tr>
+        </table>
+        <h4>Caractères de substitution (jokers)</h4>
+        <ul>
+          <li><code>*</code> — chaîne de longueur variable, <strong>même vide</strong>.</li>
+          <li><code>?</code> — un <strong>seul</strong> caractère quelconque.</li>
+          <li><code>[a-z]</code> — un caractère dans la plage ; <code>[!...]</code> ou <code>[^...]</code> — inversion.</li>
+        </ul>
+        <h4>Redirections</h4>
+        <p>3 flux : entrée standard <strong>0</strong> (clavier), sortie standard <strong>1</strong> (écran), sortie d'erreur <strong>2</strong> (écran).</p>
+        <table class="tbl">
+          <tr><th>Opérateur</th><th>Effet</th></tr>
+          <tr><td><code>&gt;</code></td><td>Rediriger la sortie — <strong>écrase</strong> le fichier (créé s'il n'existe pas)</td></tr>
+          <tr><td><code>&gt;&gt;</code></td><td>Rediriger la sortie — <strong>ajoute</strong> à la fin</td></tr>
+          <tr><td><code>&lt;</code></td><td>Lire l'entrée depuis un fichier</td></tr>
+          <tr><td><code>2&gt;</code></td><td>Rediriger la sortie d'erreur</td></tr>
+          <tr><td><code>&amp;&gt;</code></td><td>Rediriger erreur <strong>et</strong> sortie standard</td></tr>
+        </table>
+        <h4>Filtres & tubes (pipes)</h4>
+        <p>Un <strong>filtre</strong> traite un flux d'entrée et produit une sortie. Le <strong>tube</strong> <code>|</code> envoie la sortie d'une commande vers l'entrée de la suivante : <code>commande1 | commande2</code>.</p>
+        <table class="tbl">
+          <tr><th>Filtre</th><th>Rôle</th></tr>
+          <tr><td><code>cat</code></td><td>Concaténer / afficher le contenu</td></tr>
+          <tr><td><code>cut -d':' -f3</code></td><td>Extraire des colonnes (séparateur <code>-d</code>, champs <code>-f</code>)</td></tr>
+          <tr><td><code>head -n / tail -n</code></td><td>Premières / dernières lignes (<code>tail +n</code> = à partir de n)</td></tr>
+          <tr><td><code>sort</code></td><td>Trier (<code>-n</code> numérique, <code>-r</code> décroissant)</td></tr>
+          <tr><td><code>wc</code></td><td>Compter (<code>-l</code> lignes, <code>-w</code> mots, <code>-c</code> caractères)</td></tr>
+          <tr><td><code>uniq</code></td><td>Supprimer les doublons <strong>consécutifs</strong> (trier d'abord !)</td></tr>
+          <tr><td><code>grep</code></td><td>Afficher les lignes contenant un motif</td></tr>
+        </table>
+        <pre><code>grep etudiant /etc/passwd     # lignes contenant "etudiant"
+grep -v etudiant /etc/passwd  # lignes NE contenant PAS le motif
+grep ^root /etc/passwd        # lignes commençant par root
+grep bash$ /etc/passwd        # lignes finissant par bash
+cat /etc/passwd | cut -d: -f3 | sort -n   # UID triés numériquement</code></pre>
+      </div>
+    </article>
+
+    <!-- CH 3bis -->
+    <article class="chapter">
+      <div class="chapter-head"><div class="chapter-badge" style="background:linear-gradient(135deg,#ff453a,#ff375f)">3<small style="font-size:11px">b</small></div>
+        <div><h3>Droits d'accès, inodes & liens</h3><div class="ct-sub">chmod · umask · chown · inode · liens dur/symbolique</div></div>
+        <span class="chev">▶</span>
+      </div>
+      <div class="chapter-body">
+        <h4>Le principe des droits</h4>
+        <p>Chaque utilisateur a un <strong>UID</strong> unique et appartient à ≥1 <strong>groupe</strong> (GID). En interne, le système ne travaille qu'avec les UID/GID (pas les noms). <code>id</code> donne ces infos. Les droits sont définis pour <strong>3 catégories</strong> : le <strong>propriétaire (u)</strong>, le <strong>groupe (g)</strong>, le <strong>reste du monde (o)</strong>.</p>
+        <h4>Les 3 droits (r, w, x)</h4>
+        <table class="tbl">
+          <tr><th>Droit</th><th>Sur un fichier</th><th>Sur un répertoire</th></tr>
+          <tr><td><strong>r</strong> (4)</td><td>Lire le contenu</td><td>Lister le contenu (<code>ls</code>)</td></tr>
+          <tr><td><strong>w</strong> (2)</td><td>Modifier le contenu</td><td>Créer/renommer/<strong>supprimer</strong> des fichiers</td></tr>
+          <tr><td><strong>x</strong> (1)</td><td>Exécuter (programme/script)</td><td>Y accéder avec <code>cd</code></td></tr>
+        </table>
+        <div class="note"><b>Piège classique :</b> la <b>suppression</b> d'un fichier dépend du droit <b>w sur le répertoire</b> qui le contient, pas du fichier lui-même. Et pour entrer dans un répertoire il faut le droit <b>x</b>.</div>
+        <p>Exemple d'affichage <code>ls -l</code> : <code>drwxr-xr-x</code> = répertoire, propriétaire rwx, groupe r-x, autres r-x.</p>
+        <h4>chmod — forme symbolique</h4>
+        <pre><code>chmod {u,g,o,a}{+,-,=}{r,w,x} chemin
+chmod g+w file1          # ajoute w au groupe
+chmod u=rwx,g=x,o=rw f   # affecte (= ignore les anciens droits)
+chmod o= file2           # retire tous les droits aux autres</code></pre>
+        <h4>chmod — forme numérique (octale)</h4>
+        <p>r=4, w=2, x=1 ; on additionne par catégorie. <code>chmod 755</code> = <code>rwxr-xr-x</code>, <code>chmod 644</code> = <code>rw-r--r--</code>. Cette forme remplace <strong>tous</strong> les droits d'un coup.</p>
+        <h4>umask — droits par défaut</h4>
+        <p>Droits maximaux : <strong>666</strong> pour un fichier, <strong>777</strong> pour un répertoire. Le <strong>umask</strong> (022 par défaut) <strong>retire</strong> des droits, droit par droit (ce n'est pas une soustraction arithmétique).</p>
+        <pre><code>Fichier :   666 - (umask 022) → 644 (rw-r--r--)
+Répertoire: 777 - (umask 022) → 755 (rwxr-xr-x)
+umask 077 → fichier 600, répertoire 700  (très restrictif)
+umask 027 → fichier 640, répertoire 750</code></pre>
+        <h4>Changer propriétaire / groupe</h4>
+        <p><code>chown utilisateur[:groupe] chemin</code> (seul <strong>root</strong> peut changer le propriétaire) · <code>chgrp groupe chemin</code> (un utilisateur peut changer le groupe s'il en fait partie).</p>
+        <h4>Inode & table de répertoire</h4>
+        <p>Un fichier est décrit par ses <strong>méta-données</strong> = l'<strong>inode</strong> : type, droits, dates, propriétaire/groupe (UID/GID), taille, nombre de blocs, <strong>compteur de liens</strong>, adresses des blocs de données. <strong>L'inode ne contient PAS le nom</strong> : le nom est dans la <strong>table du répertoire</strong> (couples nom ↔ n° d'inode). Tout ce que donne <code>ls -l</code> vient de l'inode, sauf le nom.</p>
+        <h4>Liens : physique (dur) vs symbolique (soft)</h4>
+        <table class="tbl">
+          <tr><th></th><th>Lien physique <code>ln src dst</code></th><th>Lien symbolique <code>ln -s src dst</code></th></tr>
+          <tr><td>Inode</td><td><strong>Même</strong> inode (nouveau nom)</td><td><strong>Nouvel</strong> inode (contient un chemin)</td></tr>
+          <tr><td>Vers répertoire</td><td>❌ Impossible</td><td>✅ Possible</td></tr>
+          <tr><td>Autre partition</td><td>❌ Impossible</td><td>✅ Possible</td></tr>
+          <tr><td>Si on supprime la cible</td><td>Contenu conservé (compteur &gt; 1)</td><td>Le lien <strong>pointe dans le vide</strong></td></tr>
+        </table>
+        <div class="note"><b>Compteur de liens :</b> tant qu'il est &gt; 1, supprimer un lien laisse le contenu intact. À 1, supprimer = perte définitive. Les liens symboliques <b>ne sont pas mis à jour</b> si la cible est déplacée/renommée.</div>
+      </div>
+    </article>
+
+    <!-- CH 4 -->
+    <article class="chapter">
+      <div class="chapter-head"><div class="chapter-badge" style="background:linear-gradient(135deg,#bf5af2,#5e5ce6)">4</div>
+        <div><h3>Les processus</h3><div class="ct-sub">PID/PPID · jobs · ps · signaux · fork/wait</div></div>
+        <span class="chev">▶</span>
+      </div>
+      <div class="chapter-body">
+        <h4>Définition & identification</h4>
+        <p>Un <strong>processus</strong> = un programme en cours d'exécution + son environnement (mémoire, état, propriétaire, père…). Identifié par : <strong>PID</strong> (n° unique), <strong>PPID</strong> (n° du père), UID/GID de l'utilisateur, répertoire de travail, table des descripteurs ouverts (au début : 0, 1, 2), état.</p>
+        <h4>États d'un processus</h4>
+        <p>Nouveau → prêt (runnable) → exécution (mode utilisateur / mode noyau) → en attente E/S → endormi (sleeping) → endormi dans le swap → <strong>zombie</strong> (fin).</p>
+        <h4>Avant-plan & arrière-plan</h4>
+        <p>Une commande crée un processus <strong>enfant du shell</strong>. En avant-plan, il faut attendre sa fin. Pour l'arrière-plan (multitâche), on ajoute <strong><code>&amp;</code></strong> : le prompt revient immédiatement.</p>
+        <pre><code>$ sleep 60 &
+[1] 2142          # [numéro de job]  PID
+$                 # le prompt revient tout de suite</code></pre>
+        <h4>Jobs : contrôle par le shell</h4>
+        <table class="tbl">
+          <tr><th>Action</th><th>Commande</th></tr>
+          <tr><td>Suspendre le job courant</td><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td></tr>
+          <tr><td>Reprendre en arrière-plan</td><td><code>bg [numjob]</code></td></tr>
+          <tr><td>Ramener en avant-plan</td><td><code>fg [numjob]</code></td></tr>
+          <tr><td>Lister les jobs</td><td><code>jobs</code></td></tr>
+        </table>
+        <h4>Lister les processus : ps</h4>
+        <p><code>ps</code> seule = processus de l'utilisateur sur le terminal courant. <code>ps -f</code> = format complet (UID, PID, PPID, C=priorité, STIME, TTY, TIME, CMD). <code>pstree</code> = arborescence.</p>
+        <h4>Les signaux</h4>
+        <p>Un <strong>signal</strong> = message envoyé à un processus pour notifier un événement. On l'envoie avec <code>kill -NumSignal PID</code>. 64 signaux sous Linux ; liste avec <code>kill -l</code>.</p>
+        <table class="tbl">
+          <tr><th>Signal</th><th>N°</th><th>Effet</th></tr>
+          <tr><td>SIGSTOP</td><td>19</td><td>Pause (≈ <kbd>Ctrl</kbd>+<kbd>Z</kbd>)</td></tr>
+          <tr><td>SIGCONT</td><td>18</td><td>Reprendre un processus en pause</td></tr>
+          <tr><td>SIGKILL</td><td>9</td><td>Arrêt forcé</td></tr>
+        </table>
+        <h4>Père, fils & zombies</h4>
+        <p>Quand un fils se termine, il envoie <strong>SIGCHLD</strong> au père. Si le père ne le traite pas, le fils devient <strong>zombie</strong> (mort, ne consomme rien mais occupe une entrée dans la table des processus). C'est <strong>init</strong> qui récupère les zombies. Un fils dont le père meurt avant lui devient <strong>orphelin</strong> et est adopté par init (PID 1).</p>
+        <h4>Primitives de programmation</h4>
+        <table class="tbl">
+          <tr><th>Primitive</th><th>Rôle</th></tr>
+          <tr><td><code>fork()</code></td><td>Crée un fils (copie du père). Retourne <strong>0 dans le fils</strong>, le <strong>PID du fils (&gt;0) dans le père</strong>, -1 si erreur.</td></tr>
+          <tr><td><code>getpid() / getppid()</code></td><td>PID du processus / PID du père</td></tr>
+          <tr><td><code>wait(&amp;etat)</code></td><td>Le père attend la fin d'un fils (évite les zombies)</td></tr>
+          <tr><td><code>sleep(n)</code></td><td>Suspend n secondes</td></tr>
+          <tr><td><code>exit(code)</code></td><td>Termine le processus (code 0–255)</td></tr>
+        </table>
+      </div>
+    </article>
+
+    <!-- CH 5 -->
+    <article class="chapter">
+      <div class="chapter-head"><div class="chapter-badge" style="background:linear-gradient(135deg,#40c8e0,#0a84ff)">5</div>
+        <div><h3>Administration des utilisateurs</h3><div class="ct-sub">passwd/group/shadow · useradd · groupes · su</div></div>
+        <span class="chev">▶</span>
+      </div>
+      <div class="chapter-body">
+        <h4>Identification vs authentification</h4>
+        <p><strong>Identification</strong> = savoir qui est qui (via le <strong>login</strong>). <strong>Authentification</strong> = prouver son identité (via le <strong>mot de passe</strong>).</p>
+        <h4>Utilisateurs, UID & groupes</h4>
+        <p>Un utilisateur = login + UID + au moins un GID. <strong>UID de root = 0</strong>. UID &lt; 100 : comptes spéciaux. À partir de 100/500/1000 : utilisateurs normaux. Le login ne doit pas commencer par un chiffre. Chaque utilisateur a un <strong>groupe primaire</strong> (toujours appliqué à la création d'un fichier) et éventuellement des <strong>groupes secondaires</strong>.</p>
+        <h4>Les 3 fichiers clés</h4>
+        <table class="tbl">
+          <tr><th>Fichier</th><th>Contenu</th><th>Champs</th></tr>
+          <tr><td><code>/etc/passwd</code></td><td>Utilisateurs (lisible par tous)</td><td><strong>7</strong></td></tr>
+          <tr><td><code>/etc/group</code></td><td>Groupes</td><td><strong>4</strong></td></tr>
+          <tr><td><code>/etc/shadow</code></td><td>Mots de passe cryptés (root seul)</td><td><strong>9</strong></td></tr>
+        </table>
+        <pre><code>/etc/passwd : login:x:UID:GID:commentaire:home:shell
+/etc/group  : groupe:password:GID:user1,user2,...
+/etc/shadow : login:mdp_crypté:...:...  (validité du mot de passe)</code></pre>
+        <p>Dans <code>/etc/passwd</code>, un <code>x</code> au champ 2 signifie que le mot de passe est dans <code>/etc/shadow</code> ; un <code>!</code> = compte verrouillé.</p>
+        <h4>Gérer les comptes</h4>
+        <table class="tbl">
+          <tr><th>Commande</th><th>Rôle</th></tr>
+          <tr><td><code>useradd</code></td><td>Ajouter un utilisateur (<code>-c</code> commentaire, <code>-d</code> home, <code>-e</code> expiration, <code>-u</code> UID, <code>-g</code> groupe primaire, <code>-G</code> groupes secondaires)</td></tr>
+          <tr><td><code>passwd</code></td><td>Mot de passe (<code>-l</code> lock, <code>-u</code> unlock, <code>-d</code> supprimer, <code>-S</code> statut)</td></tr>
+          <tr><td><code>chage</code></td><td>Gérer la validité du mot de passe (root, interactif)</td></tr>
+          <tr><td><code>usermod</code></td><td>Modifier (<code>-L</code> lock, <code>-U</code> unlock, <code>-l</code> login, <code>-u</code> UID, <code>-m -d</code> déplacer le home)</td></tr>
+          <tr><td><code>userdel [-r]</code></td><td>Supprimer (<code>-r</code> supprime aussi le home)</td></tr>
+        </table>
+        <h4>Gérer les groupes & changer d'identité</h4>
+        <p><code>groupadd</code> (<code>-g</code> GID), <code>groupmod</code> (<code>-n</code> nom, <code>-g</code> GID), <code>groupdel</code> (impossible si c'est le groupe primaire d'un utilisateur). <strong><code>su [-] [utilisateur]</code></strong> (substitute user) ouvre une session sous une autre identité (root par défaut) — le <code>-</code> charge l'environnement de l'utilisateur.</p>
+      </div>
+    </article>
+
+    <!-- CH 6 -->
+    <article class="chapter">
+      <div class="chapter-head"><div class="chapter-badge" style="background:linear-gradient(135deg,#ffd60a,#ff9f0a)">6</div>
+        <div><h3>Scripts Shell (Bash)</h3><div class="ct-sub">variables · test · if/case · while/for · tableaux</div></div>
+        <span class="chev">▶</span>
+      </div>
+      <div class="chapter-body">
+        <h4>Créer & exécuter un script</h4>
+        <p>1ʳᵉ ligne obligatoire : <strong><code>#!/bin/bash</code></strong> (le shebang). <code>#</code> = commentaire. Bash distingue majuscules/minuscules. Exécution : soit <code>chmod u+x script</code> puis <code>./script</code>, soit directement <code>bash script</code>.</p>
+        <h4>echo & variables</h4>
+        <pre><code>x=bonjour            # affectation (PAS d'espace autour du =)
+echo $x              # affiche la valeur : bonjour
+echo "${x}1"         # accolades = lever l'ambiguïté → bonjour1
+read nom prenom      # lecture clavier
+read -p "Nom : " n   # avec invite
+echo $(commande)     # ou `commande` : insère le résultat</code></pre>
+        <h4>Paramètres de position & spéciaux</h4>
+        <table class="tbl">
+          <tr><th>Paramètre</th><th>Signification</th></tr>
+          <tr><td><code>$0</code></td><td>Nom du script</td></tr>
+          <tr><td><code>$1, $2, …</code></td><td>1ᵉʳ, 2ᵉ… argument</td></tr>
+          <tr><td><code>$#</code></td><td>Nombre de paramètres</td></tr>
+          <tr><td><code>$*</code></td><td>Liste de tous les paramètres</td></tr>
+        </table>
+        <h4>La commande test (ou <code>[ ]</code>)</h4>
+        <p>Retourne 0 si vrai, 1 sinon. <strong>Espaces obligatoires</strong> autour des crochets.</p>
+        <table class="tbl">
+          <tr><th>Fichiers</th><th>Chaînes</th><th>Nombres</th></tr>
+          <tr><td><code>-e</code> existe · <code>-f</code> ordinaire · <code>-d</code> répertoire</td><td><code>=</code> égales · <code>!=</code> diff.</td><td><code>-eq</code> = · <code>-ne</code> ≠</td></tr>
+          <tr><td><code>-r</code> · <code>-w</code> · <code>-x</code> · <code>-s</code> (taille≠0)</td><td><code>-z</code> vide · <code>-n</code> non vide</td><td><code>-gt</code> &gt; · <code>-lt</code> &lt; · <code>-ge</code> ≥ · <code>-le</code> ≤</td></tr>
+        </table>
+        <p>Opérateurs logiques : <code>!</code> (non), <code>-a</code> (et), <code>-o</code> (ou). Ex : <code>if [ $x -ge 10 -a $x -lt 12 ]</code>.</p>
+        <h4>Calcul arithmétique</h4>
+        <pre><code>expr $a + $b          # + - / % et \* (multiplication)
+res=$(( $a + $b ))    # forme moderne
+res=$[ $a + $b ]      # variante</code></pre>
+        <h4>Structures de contrôle</h4>
+        <pre><code>if  cmd_test ; then ... [elif ...] [else ...] ; fi
+case $mot in
+   o|O) echo "OUI" ;;
+   *)   echo "Indéfini" ;;
+esac
+while cmd_test ; do ... ; done
+for var in liste ; do ... ; done   # liste, $*, *, `cmd`</code></pre>
+        <h4>Tableaux</h4>
+        <pre><code>tab=('a' 'b' 'c')    # indice de départ = 0
+echo ${tab[1]}       # → b
+echo ${tab[*]}       # toutes les cases</code></pre>
+      </div>
+    </article>
+
+  </div>
+</section>
+<!-- ================= FICHES ================= -->
+<section id="fiches" class="wrap">
+  <div class="sec-head"><span class="sec-kicker">Partie 2</span></div>
+  <h2 class="sec-title">Fiches de révision express</h2>
+  <p class="sec-sub">Mémorise les notions clés. Clique sur une carte pour révéler la réponse. Filtre par chapitre pour cibler ta révision.</p>
+
+  <div class="filterbar" id="cardFilter"></div>
+  <div class="flip-grid" id="cardGrid"></div>
+</section>
+
+<style>
+.filterbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{cursor:pointer;font-size:13.5px;font-weight:550;padding:8px 15px;border-radius:980px;border:1px solid var(--hair-strong);background:var(--hair);color:var(--text-2);transition:.2s}
+.chip:hover{color:var(--text)}
+.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:16px}
+.flip{perspective:1200px;height:180px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:20px;display:flex;flex-direction:column;border:1px solid var(--hair);box-shadow:var(--shadow);overflow:auto}
+.flip-front{background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.flip-back{background:linear-gradient(160deg,var(--bg-elev2),var(--card-solid));transform:rotateY(180deg)}
+.flip .tag{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.flip .q{font-size:16.5px;font-weight:600;color:var(--text);line-height:1.35}
+.flip .a{font-size:14.6px;color:var(--text-2);line-height:1.5}
+.flip .a code{font-size:.92em}
+.flip .hint{margin-top:auto;font-size:11.5px;color:var(--text-3);padding-top:8px}
+</style>
+<!-- ================= QCM ================= -->
+<section id="qcm" class="wrap">
+  <div class="sec-head"><span class="sec-kicker">Partie 3</span></div>
+  <h2 class="sec-title">QCM interactif</h2>
+  <p class="sec-sub">20 questions tirées d'une banque de 60. Choisis ta réponse : la correction et l'explication s'affichent aussitôt. À la fin, ton score et un corrigé complet.</p>
+
+  <div class="quiz-top panel">
+    <div class="quiz-controls">
+      <label class="qc-label">Nombre de questions :</label>
+      <div class="seg" id="countSeg">
+        <button data-n="10">10</button>
+        <button data-n="20" class="active">20</button>
+        <button data-n="60">60 (tout)</button>
+      </div>
+      <button class="btn btn-ghost" id="restartQuiz">↺ Recommencer</button>
+    </div>
+    <div class="quiz-progress"><div class="qp-bar"><span id="qpFill"></span></div><div class="qp-text" id="qpText">0 / 20</div></div>
+  </div>
+
+  <div id="quizBox"></div>
+
+  <div id="quizResult" class="panel result-card" style="display:none"></div>
+</section>
+
+<style>
+.quiz-top{padding:18px 20px;margin-bottom:18px;display:flex;flex-direction:column;gap:14px}
+.quiz-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.qc-label{font-size:14px;color:var(--text-2);font-weight:550}
+.seg{display:inline-flex;background:var(--hair);border:1px solid var(--hair-strong);border-radius:980px;padding:4px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--text-2);font:inherit;font-size:13.5px;font-weight:600;padding:7px 15px;border-radius:980px;cursor:pointer;transition:.2s}
+.seg button.active{background:var(--card-solid);color:var(--accent);box-shadow:0 1px 5px rgba(0,0,0,.25)}
+.quiz-progress{display:flex;align-items:center;gap:12px}
+.qp-bar{flex:1;height:8px;background:var(--hair);border-radius:980px;overflow:hidden}
+.qp-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:980px;transition:width .4s ease}
+.qp-text{font-size:13px;color:var(--text-3);font-weight:600;white-space:nowrap;min-width:60px;text-align:right}
+.q-card{background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--hair);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:16px}
+.q-meta{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.q-num{font-size:12px;font-weight:700;color:#fff;background:var(--accent);padding:3px 10px;border-radius:980px}
+.q-chap{font-size:12px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em}
+.q-text{font-size:17px;font-weight:600;color:var(--text);margin-bottom:14px;line-height:1.4}
+.q-opts{display:grid;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:11px;padding:13px 15px;border:1px solid var(--hair-strong);border-radius:14px;cursor:pointer;transition:.18s;background:var(--bg-elev);font-size:15px;color:var(--text-2)}
+.opt:hover{border-color:var(--accent);background:var(--hair)}
+.opt .key{width:24px;height:24px;flex:none;border-radius:7px;border:1px solid var(--hair-strong);display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--text-3)}
+.opt.correct{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--text)}
+.opt.correct .key{background:var(--green);color:#fff;border-color:var(--green)}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--text)}
+.opt.wrong .key{background:var(--red);color:#fff;border-color:var(--red)}
+.opt.locked{cursor:default}
+.opt.locked:hover{background:var(--bg-elev)}
+.opt.correct.locked:hover{background:color-mix(in srgb,var(--green) 14%,transparent)}
+.opt.wrong.locked:hover{background:color-mix(in srgb,var(--red) 13%,transparent)}
+.explain{margin-top:13px;border-radius:14px;padding:13px 16px;font-size:14.5px;line-height:1.55;background:var(--hair);border:1px solid var(--hair);border-left:3px solid var(--accent);display:none}
+.explain.show{display:block;animation:fade .3s ease}
+.explain b{color:var(--text)}
+.explain .verdict{font-weight:700;margin-right:6px}
+.explain .ok{color:var(--green)}
+.explain .ko{color:var(--red)}
+.result-card{padding:32px;text-align:center;margin-top:8px}
+.result-card .score{font-size:54px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--purple));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.result-card .msg{font-size:18px;color:var(--text);margin:6px 0 4px;font-weight:600}
+.result-card .sub{font-size:14.5px;color:var(--text-3);margin-bottom:18px}
+.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+</style>
+
+<!-- ================= EXERCICES ================= -->
+<section id="exercices" class="wrap">
+  <div class="sec-head"><span class="sec-kicker">Partie 4</span></div>
+  <h2 class="sec-title">Exercices corrigés</h2>
+  <p class="sec-sub">Inspirés de tes TP. Essaie d'abord seul, puis clique sur « Afficher la correction ». Filtre par thème.</p>
+  <div class="ex-filter filterbar" id="exFilter">
+    <span class="chip active" data-filter="all">Tout</span>
+    <span class="chip" data-filter="cmd">Commandes</span>
+    <span class="chip" data-filter="droits">Droits &amp; umask</span>
+    <span class="chip" data-filter="filtres">Filtres &amp; grep</span>
+    <span class="chip" data-filter="proc">Processus</span>
+    <span class="chip" data-filter="script">Scripts</span>
+  </div>
+  <div id="exList">
+
+    <!-- E1 -->
+    <div class="ex-item" data-theme="cmd">
+      <div class="ex-top"><span class="ex-theme" style="background:linear-gradient(135deg,#ff9f0a,#ff453a)">Commandes</span></div>
+      <div class="ex-title">Exercice 1 — Arborescence, copie & déplacement</div>
+      <div class="ex-statement">
+        <ol>
+          <li>Sous ton répertoire de travail, crée l'arborescence : <code>projet/prog/lggeC</code>, <code>projet/doc/fr</code>, <code>projet/doc/eng</code>, puis les fichiers <code>prog1.exe</code>, <code>Textfr.txt</code>, <code>Texteng.txt</code> dans les bons dossiers.</li>
+          <li>Va dans <code>eng</code>, copie <code>Textfr.txt</code> sous le nom <code>Trad.txt</code>, puis déplace <code>Trad.txt</code> vers <code>projet</code>.</li>
+          <li>Sauvegarde le contenu de <code>/usr</code> dans un fichier <code>listusr</code>.</li>
+          <li>Supprime toute l'arborescence (2 méthodes).</li>
+        </ol>
+      </div>
+      <button class="reveal-btn">▸ Afficher la correction</button>
+      <div class="correction">
+        <h5>Correction</h5>
+        <pre><code>mkdir -p projet/prog/lggeC projet/doc/fr projet/doc/eng
+touch projet/prog/lggeC/prog1.exe projet/doc/fr/Textfr.txt projet/doc/eng/Texteng.txt
+
+cd projet/doc/eng
+cp ../fr/Textfr.txt ./Trad.txt
+mv Trad.txt ~/projet            # ou : mv Trad.txt ../..
+
+ls /usr &gt; listusr               # redirection vers un fichier
+
+# Suppression — méthode 1 :
+rm -r ~/projet
+# Méthode 2 : supprimer les fichiers (rm) puis les dossiers (rmdir -p)</code></pre>
+      </div>
+    </div>
+
+    <!-- E2 -->
+    <div class="ex-item" data-theme="cmd">
+      <div class="ex-top"><span class="ex-theme" style="background:linear-gradient(135deg,#ff9f0a,#ff453a)">Commandes</span></div>
+      <div class="ex-title">Exercice 2 — Rôle des commandes courantes</div>
+      <div class="ex-statement"><p>Donne le rôle précis de : <code>cd ..</code>, <code>cd -</code>, <code>cd ~</code>, <code>ls -a</code>, <code>ls -l</code>, <code>ls -R</code>, <code>ls -li</code>, <code>cp -r</code>, <code>rm -rf</code>, <code>mkdir -p</code>.</p></div>
+      <button class="reveal-btn">▸ Afficher la correction</button>
+      <div class="correction">
+        <h5>Correction</h5>
+        <ul>
+          <li><code>cd ..</code> — remonte au répertoire parent · <code>cd -</code> — revient au répertoire précédent · <code>cd ~</code> — va au home.</li>
+          <li><code>ls -a</code> — affiche aussi les fichiers cachés · <code>ls -l</code> — format long (droits, propriétaire, taille, date) · <code>ls -R</code> — récursif (sous-répertoires) · <code>ls -li</code> — ajoute le numéro d'inode.</li>
+          <li><code>cp -r</code> — copie un répertoire et son contenu · <code>rm -rf</code> — supprime récursivement et sans confirmation · <code>mkdir -p</code> — crée les répertoires parents manquants.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- E3 -->
+    <div class="ex-item" data-theme="droits">
+      <div class="ex-top"><span class="ex-theme" style="background:linear-gradient(135deg,#ff453a,#ff375f)">Droits &amp; umask</span></div>
+      <div class="ex-title">Exercice 3 — chmod symbolique ↔ octal</div>
+      <div class="ex-statement">
+        <p>Un répertoire <code>essai_droit</code> est à <strong>755</strong> (rwxr-xr-x). Donne, en notation symbolique <em>et</em> octale, les commandes pour obtenir (on remet 755 après chaque) :</p>
+        <ol>
+          <li>Retirer le droit de lecture aux autres.</li>
+          <li>Retirer w au propriétaire ; donner w au groupe et lui retirer r et x ; retirer r aux autres.</li>
+          <li>Retirer r et x au propriétaire, r au groupe, x aux autres.</li>
+        </ol>
+      </div>
+      <button class="reveal-btn">▸ Afficher la correction</button>
+      <div class="correction">
+        <h5>Correction</h5>
+        <pre><code>1)  chmod o-r essai_droit          → rwx r-x --x
+    chmod u=rwx,g=rx,o=x essai_droit
+    chmod 751 essai_droit
+
+2)  chmod u-w,g+w,g-rx,o-r essai_droit  → r-x -w- --x
+    chmod u=rx,g=w,o=x essai_droit
+    chmod 521 essai_droit
+
+3)  chmod u-rx,g-r,o-x essai_droit  → -w- --x r--
+    chmod u=w,g=x,o=r essai_droit
+    chmod 214 essai_droit</code></pre>
+        <p><strong>Rappel :</strong> r=4, w=2, x=1. La forme numérique remplace tous les droits ; la forme symbolique avec <code>=</code> efface les anciens, avec <code>+/-</code> elle les ajuste.</p>
+      </div>
+    </div>
+
+    <!-- E4 -->
+    <div class="ex-item" data-theme="droits">
+      <div class="ex-top"><span class="ex-theme" style="background:linear-gradient(135deg,#ff453a,#ff375f)">Droits &amp; umask</span></div>
+      <div class="ex-title">Exercice 4 — Calcul de umask</div>
+      <div class="ex-statement">
+        <ol>
+          <li>Quel <code>umask</code> donne par défaut un <strong>fichier 640</strong> et un <strong>répertoire 750</strong> ?</li>
+          <li>Donne un umask <strong>très restrictif</strong> (toi seul as tous les droits) et indique les droits résultants.</li>
+          <li>Donne un umask qui autorise tout le monde à lire/traverser mais toi seul à écrire.</li>
+        </ol>
+      </div>
+      <button class="reveal-btn">▸ Afficher la correction</button>
+      <div class="correction">
+        <h5>Correction</h5>
+        <pre><code>1) umask 027
+   Fichier   : 666 - 027 → 640 (rw- r-- ---)
+   Répertoire: 777 - 027 → 750 (rwx r-x ---)
+
+2) umask 077  →  fichier 600 (rw-------), répertoire 700 (rwx------)
+
+3) umask 022  →  fichier 644 (rw-r--r--), répertoire 755 (rwxr-xr-x)</code></pre>
+        <p>Le umask <strong>retire</strong> des droits, droit par droit (ce n'est pas une soustraction arithmétique brute, mais ici les chiffres correspondent).</p>
+      </div>
+    </div>
+
+    <!-- E5 -->
+    <div class="ex-item" data-theme="filtres">
+      <div class="ex-top"><span class="ex-theme" style="background:linear-gradient(135deg,#30d158,#40c8e0)">Filtres &amp; grep</span></div>
+      <div class="ex-title">Exercice 5 — Manipuler /etc/passwd</div>
+      <div class="ex-statement">
+        <p>Avec <code>cut</code>, <code>grep</code>, <code>sort</code>, <code>uniq</code>, <code>wc</code> :</p>
+        <ol>
+          <li>Afficher les logins de tous les utilisateurs, triés.</li>
+          <li>Afficher login, UID et nom réel.</li>
+          <li>Afficher le nom complet des utilisateurs du groupe 30.</li>
+          <li>Combien sont-ils ?</li>
+          <li>Y a-t-il des doublons dans ces noms ?</li>
+        </ol>
+      </div>
+      <button class="reveal-btn">▸ Afficher la correction</button>
+      <div class="correction">
+        <h5>Correction</h5>
+        <pre><code>1) cut -d: -f1 /etc/passwd | sort
+2) cut -d: -f1,3,5 /etc/passwd
+3) cut -d: -f1,4,5 /etc/passwd | grep :30: | cut -d: -f3
+4) cut -d: -f1,4,5 /etc/passwd | grep :30: | cut -d: -f3 | wc -l
+5) ... | sort | uniq -d        # uniq -d n'affiche que les doublons
+   (toujours TRIER avant uniq)</code></pre>
+      </div>
+    </div>
+
+    <!-- E6 -->
+    <div class="ex-item" data-theme="filtres">
+      <div class="ex-top"><span class="ex-theme" style="background:linear-gradient(135deg,#30d158,#40c8e0)">Filtres &amp; grep</span></div>
+      <div class="ex-title">Exercice 6 — Expressions régulières avec grep</div>
+      <div class="ex-statement">
+        <p>Sur un fichier <code>fich</code>, donne la commande <code>grep</code> pour :</p>
+        <ol>
+          <li>Les lignes commençant par <code>a</code> ou <code>A</code>.</li>
+          <li>Les lignes finissant par <code>er</code>.</li>
+          <li>Les lignes contenant au moins un chiffre.</li>
+          <li>Les lignes finissant par un point d'exclamation.</li>
+          <li>Les lignes dont la 2ᵉ lettre est <code>r</code>.</li>
+          <li>Le mot <code>travail</code> exact (pas <code>travailleur</code>).</li>
+          <li>Les lignes égales exactement à <code>ail</code>.</li>
+        </ol>
+      </div>
+      <button class="reveal-btn">▸ Afficher la correction</button>
+      <div class="correction">
+        <h5>Correction</h5>
+        <pre><code>1) grep '^[aA]' fich        (ou : grep -i '^a' fich)
+2) grep 'er$' fich
+3) grep '[0-9]' fich
+4) grep '!$' fich
+5) grep '^.r' fich          (. = 1 caractère quelconque)
+6) grep -w travail fich     (-w = mot entier)
+7) grep '^ail$' fich        (^ et $ = ligne entière)</code></pre>
+        <p><strong>Options utiles :</strong> <code>-v</code> (inverse), <code>-c</code> (compte), <code>-l</code> (noms de fichiers), <code>-n</code> (numérote), <code>-i</code> (ignore la casse).</p>
+      </div>
+    </div>
+
+    <!-- E7 -->
+    <div class="ex-item" data-theme="filtres">
+      <div class="ex-top"><span class="ex-theme" style="background:linear-gradient(135deg,#30d158,#40c8e0)">Filtres &amp; grep</span></div>
+      <div class="ex-title">Exercice 7 — La commande find</div>
+      <div class="ex-statement">
+        <ol>
+          <li>Chercher les fichiers <code>s*.h</code> sous <code>/usr/include</code> (puis seulement les fichiers ordinaires).</li>
+          <li>Où se trouve le fichier <code>passwd</code> ?</li>
+          <li>Trouver les fichiers de l'utilisateur <code>user1</code> sous <code>/home</code>.</li>
+          <li>Effacer tous les fichiers <code>.tmp</code> sous <code>/home</code>.</li>
+          <li>Chercher dans toute l'arborescence les fichiers dont le nom commence par X ou x, en jetant les erreurs.</li>
+        </ol>
+      </div>
+      <button class="reveal-btn">▸ Afficher la correction</button>
+      <div class="correction">
+        <h5>Correction</h5>
+        <pre><code>1) find /usr/include -name 's*.h'
+   find /usr/include -name 's*.h' -type f
+2) find / -name passwd
+3) find /home -user user1
+4) find /home -name '*.tmp' -exec rm {} \;
+5) find / -name '[Xx]*' -print 2&gt; /dev/null</code></pre>
+        <p><strong>Options find :</strong> <code>-type f/d</code>, <code>-user</code>, <code>-group</code>, <code>-size</code>, <code>-perm</code>, <code>-newer</code>, <code>-mtime/-cmin</code>, <code>-exec ... {} \;</code>, <code>-ok</code> (avec confirmation).</p>
+      </div>
+    </div>
+
+    <!-- E8 -->
+    <div class="ex-item" data-theme="filtres">
+      <div class="ex-top"><span class="ex-theme" style="background:linear-gradient(135deg,#30d158,#40c8e0)">Filtres &amp; grep</span></div>
+      <div class="ex-title">Exercice 8 — head / tail / redirections</div>
+      <div class="ex-statement">
+        <p>Sur le fichier <code>mailcap</code> :</p>
+        <ol>
+          <li>Afficher la ligne 18 ; les lignes 40 à 50.</li>
+          <li>Compter les mots entre les lignes 30 et 40.</li>
+          <li>Créer <code>debut</code> (10 premières lignes) et <code>fin</code> (10 dernières), puis <code>resultat</code> = debut+fin en une seule ligne.</li>
+        </ol>
+      </div>
+      <button class="reveal-btn">▸ Afficher la correction</button>
+      <div class="correction">
+        <h5>Correction</h5>
+        <pre><code>1) head -18 mailcap | tail -1            # ligne 18
+   head -50 mailcap | tail -11           # lignes 40 à 50
+2) head -40 mailcap | tail -11 | wc -w   # mots entre 30 et 40
+3) head -10 mailcap &gt; resultat ; tail -10 mailcap &gt;&gt; resultat</code></pre>
+      </div>
+    </div>
+
+    <!-- E9 -->
+    <div class="ex-item" data-theme="proc">
+      <div class="ex-top"><span class="ex-theme" style="background:linear-gradient(135deg,#bf5af2,#5e5ce6)">Processus</span></div>
+      <div class="ex-title">Exercice 9 — fork() : combien d'affichages ?</div>
+      <div class="ex-statement">
+        <p>Combien de fois « bonjour » s'affiche-t-il ?</p>
+        <pre><code>main() {
+   int i;
+   i = fork();
+   printf("bonjour\n");
+   if (i == 0) {        /* fils */
+       fork();
+       printf("bonjour\n");
+   }
+}</code></pre>
+      </div>
+      <button class="reveal-btn">▸ Afficher la correction</button>
+      <div class="correction">
+        <h5>Correction</h5>
+        <p>Après le 1ᵉʳ <code>fork()</code> : 2 processus (père + fils) → chacun exécute le 1ᵉʳ <code>printf</code> = <strong>2 « bonjour »</strong>.</p>
+        <p>Seul le <strong>fils</strong> entre dans le <code>if</code> : il fait un 2ᵉ <code>fork()</code> (→ fils + petit-fils) puis les deux exécutent le 2ᵉ <code>printf</code> = <strong>2 « bonjour »</strong>.</p>
+        <p><strong>Total = 4 « bonjour ».</strong> Rappel : <code>fork()</code> renvoie 0 dans le fils, le PID du fils (&gt;0) dans le père.</p>
+      </div>
+    </div>
+
+    <!-- E10 -->
+    <div class="ex-item" data-theme="proc">
+      <div class="ex-top"><span class="ex-theme" style="background:linear-gradient(135deg,#bf5af2,#5e5ce6)">Processus</span></div>
+      <div class="ex-title">Exercice 10 — Jobs & signaux</div>
+      <div class="ex-statement">
+        <p>Un script <code>./prog1</code> tourne. Donne les commandes pour :</p>
+        <ol>
+          <li>Le suspendre, puis le relancer en arrière-plan.</li>
+          <li>Lister les jobs.</li>
+          <li>Lister tous les signaux.</li>
+          <li>Le mettre en pause, le reprendre, puis le tuer (avec les signaux).</li>
+        </ol>
+      </div>
+      <button class="reveal-btn">▸ Afficher la correction</button>
+      <div class="correction">
+        <h5>Correction</h5>
+        <pre><code>Ctrl+Z              # suspend le job courant
+bg                  # le relance en arrière-plan (ou : ./prog1 &)
+jobs                # liste les jobs
+kill -l             # liste tous les signaux
+kill -19 PID        # SIGSTOP  → pause   (≈ Ctrl+Z)
+kill -18 PID        # SIGCONT  → reprise
+kill -9 PID         # SIGKILL  → arrêt forcé</code></pre>
+      </div>
+    </div>
+
+    <!-- E11 -->
+    <div class="ex-item" data-theme="script">
+      <div class="ex-top"><span class="ex-theme" style="background:linear-gradient(135deg,#ffd60a,#ff9f0a)">Scripts</span></div>
+      <div class="ex-title">Exercice 11 — Appréciation d'une note</div>
+      <div class="ex-statement"><p>Écris un script qui lit une note et affiche : « très bien » (16–20), « bien » (14–16), « assez bien » (12–14), « moyen » (10–12), « insuffisant » (&lt;10). Gère la note invalide.</p></div>
+      <button class="reveal-btn">▸ Afficher la correction</button>
+      <div class="correction">
+        <h5>Correction</h5>
+        <pre><code>#!/bin/bash
+read -p "Saisir la note : " note
+if [ $note -lt 0 -o $note -gt 20 ] ; then
+   echo "note invalide"
+elif [ $note -lt 10 ] ; then echo "insuffisant"
+elif [ $note -lt 12 ] ; then echo "moyen"
+elif [ $note -lt 14 ] ; then echo "assez bien"
+elif [ $note -lt 16 ] ; then echo "bien"
+else echo "très bien"
+fi</code></pre>
+        <p><strong>Astuce :</strong> en testant <code>-lt</code> dans l'ordre croissant, chaque <code>elif</code> couvre l'intervalle restant. Espaces obligatoires dans <code>[ ]</code>.</p>
+      </div>
+    </div>
+
+    <!-- E12 -->
+    <div class="ex-item" data-theme="script">
+      <div class="ex-top"><span class="ex-theme" style="background:linear-gradient(135deg,#ffd60a,#ff9f0a)">Scripts</span></div>
+      <div class="ex-title">Exercice 12 — Diviseurs & nombre premier</div>
+      <div class="ex-statement"><p>Écris un script qui prend un entier en paramètre, affiche tous ses diviseurs, puis indique s'il est premier.</p></div>
+      <button class="reveal-btn">▸ Afficher la correction</button>
+      <div class="correction">
+        <h5>Correction</h5>
+        <pre><code>#!/bin/bash
+if [ $# -ne 1 ] ; then
+   echo "Usage : $0 nombre" ; exit 1
+fi
+n=$1 ; nb=0
+echo "Diviseurs de $n :"
+for (( i=1 ; i&lt;=n ; i++ )) ; do
+   if [ $(( n % i )) -eq 0 ] ; then
+      echo -n "$i "
+      nb=$(( nb + 1 ))
+   fi
+done
+echo
+if [ $nb -eq 2 ] ; then
+   echo "$n est premier"
+else
+   echo "$n n'est pas premier"
+fi</code></pre>
+        <p>Un nombre est <strong>premier</strong> s'il a exactement <strong>2 diviseurs</strong> (1 et lui-même).</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.ex-item{background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--hair);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:16px}
+.ex-top{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.ex-theme{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#fff;padding:3px 10px;border-radius:980px}
+.ex-title{font-size:17px;font-weight:650;color:var(--text);margin:6px 0 4px}
+.ex-statement{color:var(--text-2);font-size:15.2px;margin:6px 0}
+.ex-statement ol{margin:8px 0 6px 4px;padding-left:20px}
+.ex-statement li{margin:5px 0;color:var(--text-2)}
+.ex-statement pre{margin:10px 0}
+.reveal-btn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:inherit;font-weight:600;font-size:14px;padding:10px 18px;border-radius:980px;border:1px solid var(--hair-strong);background:var(--hair);color:var(--text);transition:.2s}
+.reveal-btn:hover{background:var(--hair-strong)}
+.correction{display:none;margin-top:14px;border-top:1px dashed var(--hair-strong);padding-top:14px;animation:fade .3s ease}
+.correction.show{display:block}
+.correction h5{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--green);margin-bottom:8px}
+.correction p{color:var(--text-2);font-size:14.8px;margin:6px 0}
+.correction li{color:var(--text-2);font-size:14.8px;margin:5px 0}
+.correction ol{padding-left:20px}
+</style>
+
+<!-- ================= EXAMENS ================= -->
+<section id="examens" class="wrap">
+  <div class="sec-head"><span class="sec-kicker">Partie 5</span></div>
+  <h2 class="sec-title">Examens corrigés</h2>
+  <p class="sec-sub">Cette section accueillera tes anciens examens avec corrigés détaillés.</p>
+  <div class="panel" style="padding:40px;text-align:center">
+    <div style="font-size:40px;margin-bottom:10px">📄</div>
+    <h3 style="font-size:19px;font-weight:650;margin-bottom:8px">Aucun examen ajouté pour l'instant</h3>
+    <p style="color:var(--text-2);font-size:15px;max-width:560px;margin:0 auto">Dépose tes sujets d'examen (et corrigés si tu les as) dans le dossier <code>Administration Systèmes</code>, puis demande-moi de les intégrer : je les ajouterai ici avec une solution détaillée, étape par étape.</p>
+  </div>
+</section>
+
+<footer class="wrap" style="padding:60px 0 50px;text-align:center;color:var(--text-3);font-size:13.5px">
+  <div style="height:1px;background:var(--hair);margin-bottom:26px"></div>
+  <p><strong style="color:var(--text-2)">Administration Systèmes</strong> — Révision examen · iTeam University</p>
+  <p style="margin-top:6px">Cours GNU/Linux · 1ʳᵉ année ingénieur · Bonne révision, Walid 🍀</p>
+</footer>
+<script>
+/* ===== THEME ===== */
+(function(){
+  var saved="dark";
+  try{ saved=localStorage.getItem("as_theme")||"dark"; }catch(e){}
+  setTheme(saved);
+  document.getElementById("tDark").onclick=function(){setTheme("dark");};
+  document.getElementById("tLight").onclick=function(){setTheme("light");};
+  function setTheme(t){
+    document.documentElement.setAttribute("data-theme",t);
+    document.getElementById("tDark").classList.toggle("active",t==="dark");
+    document.getElementById("tLight").classList.toggle("active",t==="light");
+    try{ localStorage.setItem("as_theme",t); }catch(e){}
+  }
+})();
+
+/* ===== CHAPTER ACCORDIONS ===== */
+document.querySelectorAll(".chapter-head").forEach(function(h){
+  h.onclick=function(){ h.parentElement.classList.toggle("open"); };
+});
+
+/* ===== FLASHCARDS ===== */
+var CARDS=[
+ {c:"GNU/Linux",q:"Projet GNU : initiateur et année ?",a:"<strong>Richard Stallman</strong>, en <strong>1983</strong> (au MIT)."},
+ {c:"GNU/Linux",q:"Noyau Linux : initiateur et année ?",a:"<strong>Linus Torvalds</strong>, en <strong>1991</strong>."},
+ {c:"GNU/Linux",q:"Les 4 libertés du logiciel libre",a:"0 exécuter · 1 étudier/adapter · 2 redistribuer · 3 améliorer & publier."},
+ {c:"GNU/Linux",q:"Libre vs open source",a:"Libre ⇒ forcément open source. Open source ⇏ forcément libre. Libre ≠ gratuit."},
+ {c:"GNU/Linux",q:"GNU/Linux est un OS…",a:"Libre, multitâche, multi-plateformes, multi-utilisateurs, de type Unix."},
+ {c:"GNU/Linux",q:"Interopérabilité = ?",a:"<strong>Protocoles standards + formats ouverts</strong>."},
+ {c:"GNU/Linux",q:"Ubuntu et Fedora dérivent de…",a:"Ubuntu ← Debian · Fedora ← RedHat."},
+ {c:"Commandes",q:"Interpréteur de commandes ?",a:"Le <strong>shell</strong> (par défaut <code>/bin/bash</code>)."},
+ {c:"Commandes",q:"Prompt $ vs #",a:"<code>$</code> = utilisateur normal · <code>#</code> = root."},
+ {c:"Commandes",q:"Fichier listant les shells",a:"<code>/etc/shells</code>."},
+ {c:"Commandes",q:"Obtenir de l'aide",a:"<code>cmd --help</code> (courte) · <code>man cmd</code> (détaillée, quitter avec q)."},
+ {c:"Commandes",q:"Connaître le type d'une commande",a:"<code>type cmd</code>."},
+ {c:"Fichiers",q:"Racine / home / courant / parent",a:"<code>/</code> racine · <code>~</code> home · <code>.</code> courant · <code>..</code> parent."},
+ {c:"Fichiers",q:"/etc contient…",a:"Les fichiers de <strong>configuration</strong> du système."},
+ {c:"Fichiers",q:"Jokers * et ?",a:"<code>*</code> = chaîne variable (même vide) · <code>?</code> = un seul caractère."},
+ {c:"Fichiers",q:"Les 3 flux & descripteurs",a:"0 entrée · 1 sortie · 2 erreur."},
+ {c:"Fichiers",q:"&gt; vs &gt;&gt;",a:"<code>&gt;</code> écrase le fichier · <code>&gt;&gt;</code> ajoute à la fin."},
+ {c:"Fichiers",q:"cut : séparateur & champ",a:"<code>cut -d':' -f3</code> : <code>-d</code> séparateur, <code>-f</code> n° de champ."},
+ {c:"Fichiers",q:"wc : options",a:"<code>-l</code> lignes · <code>-w</code> mots · <code>-c</code> caractères."},
+ {c:"Fichiers",q:"Tube (pipe) |",a:"La sortie de cmd1 devient l'entrée de cmd2 : <code>cmd1 | cmd2</code>."},
+ {c:"Fichiers",q:"grep : ^ et $",a:"<code>^</code> début de ligne · <code>$</code> fin de ligne · <code>-v</code> inverse."},
+ {c:"Fichiers",q:"Avant uniq, il faut…",a:"<strong>Trier</strong> (sort) : uniq ne retire que les doublons consécutifs."},
+ {c:"Droits",q:"Valeurs octales r / w / x",a:"r = <strong>4</strong> · w = <strong>2</strong> · x = <strong>1</strong>."},
+ {c:"Droits",q:"chmod 755 = ?",a:"<code>rwxr-xr-x</code>."},
+ {c:"Droits",q:"umask par défaut",a:"<strong>022</strong> → fichier 644, répertoire 755."},
+ {c:"Droits",q:"Droits max fichier / répertoire",a:"Fichier <strong>666</strong> · répertoire <strong>777</strong> (avant umask)."},
+ {c:"Droits",q:"Supprimer un fichier nécessite…",a:"Le droit <strong>w sur le répertoire</strong> (pas sur le fichier)."},
+ {c:"Droits",q:"x sur un répertoire",a:"Permet d'y entrer avec <code>cd</code> (r = lister son contenu)."},
+ {c:"Droits",q:"chown : qui peut ?",a:"Seul <strong>root</strong> change le propriétaire ; chgrp possible si membre du groupe."},
+ {c:"Liens",q:"L'inode contient…",a:"Toutes les méta-données (droits, dates, UID/GID, taille, compteur de liens)… <strong>sauf le nom</strong>."},
+ {c:"Liens",q:"Lien physique (ln)",a:"<strong>Même inode</strong>. Impossible vers un répertoire ou une autre partition."},
+ {c:"Liens",q:"Lien symbolique (ln -s)",a:"<strong>Nouvel inode</strong> contenant un chemin. Possible vers répertoire & partition."},
+ {c:"Liens",q:"Suppression de la cible…",a:"Hard link : contenu conservé (compteur &gt; 1). Soft link : pointe dans le vide."},
+ {c:"Liens",q:"Où est le nom du fichier ?",a:"Dans la <strong>table du répertoire</strong> (couples nom ↔ n° d'inode)."},
+ {c:"Processus",q:"PID vs PPID",a:"PID = n° du processus · PPID = n° du père."},
+ {c:"Processus",q:"Lancer en arrière-plan",a:"Ajouter <code>&amp;</code> : <code>cmd &amp;</code>."},
+ {c:"Processus",q:"Ctrl+Z",a:"Suspend (SIGSTOP, n°19). <code>bg</code> / <code>fg</code> pour reprendre."},
+ {c:"Processus",q:"Signaux clés",a:"9 = SIGKILL · 19 = SIGSTOP · 18 = SIGCONT."},
+ {c:"Processus",q:"fork() retourne…",a:"<strong>0</strong> dans le fils · <strong>PID du fils (&gt;0)</strong> dans le père · -1 si erreur."},
+ {c:"Processus",q:"Processus zombie ?",a:"Fils terminé non récupéré (SIGCHLD) par le père. <strong>init</strong> les récupère."},
+ {c:"Processus",q:"wait()",a:"Le père attend la fin du fils → évite les zombies."},
+ {c:"Processus",q:"Lister les processus",a:"<code>ps</code> (<code>ps -f</code> détaillé) · <code>pstree</code> = arborescence."},
+ {c:"Utilisateurs",q:"Identification vs authentification",a:"Identification = login (qui ?) · Authentification = mot de passe (preuve)."},
+ {c:"Utilisateurs",q:"Les 3 fichiers clés",a:"<code>/etc/passwd</code> (7) · <code>/etc/group</code> (4) · <code>/etc/shadow</code> (9, root seul)."},
+ {c:"Utilisateurs",q:"UID de root",a:"<strong>0</strong>."},
+ {c:"Utilisateurs",q:"Champs de /etc/passwd",a:"<code>login:x:UID:GID:commentaire:home:shell</code>."},
+ {c:"Utilisateurs",q:"Ajouter / supprimer un utilisateur",a:"<code>useradd</code> · <code>userdel -r</code> (supprime aussi le home)."},
+ {c:"Utilisateurs",q:"Changer d'identité",a:"<code>su [-] [utilisateur]</code> (root par défaut)."},
+ {c:"Scripts",q:"1re ligne d'un script bash",a:"<code>#!/bin/bash</code> (le shebang)."},
+ {c:"Scripts",q:"Paramètres spéciaux",a:"<code>$0</code> nom · <code>$1…</code> args · <code>$#</code> nombre · <code>$*</code> liste."},
+ {c:"Scripts",q:"test sur fichier",a:"<code>-e</code> existe · <code>-f</code> ordinaire · <code>-d</code> répertoire · <code>-r/-w/-x</code>."},
+ {c:"Scripts",q:"test sur nombres",a:"<code>-eq -ne -gt -lt -ge -le</code>."},
+ {c:"Scripts",q:"Calcul arithmétique",a:"<code>expr $a + $b</code> · <code>$(( a+b ))</code> · multiplication <code>\\*</code>."},
+ {c:"Scripts",q:"Affectation de variable",a:"<code>x=valeur</code> — <strong>aucun espace</strong> autour du <code>=</code>."}
+];
+
+var cardChaps=["Tout","GNU/Linux","Commandes","Fichiers","Droits","Liens","Processus","Utilisateurs","Scripts"];
+var cardFilter="Tout";
+(function(){
+  var fb=document.getElementById("cardFilter");
+  cardChaps.forEach(function(ch){
+    var s=document.createElement("span");
+    s.className="chip"+(ch==="Tout"?" active":"");
+    s.textContent=ch; s.dataset.f=ch;
+    s.onclick=function(){
+      cardFilter=ch;
+      fb.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("active",c.dataset.f===ch);});
+      renderCards();
+    };
+    fb.appendChild(s);
+  });
+  renderCards();
+})();
+function renderCards(){
+  var g=document.getElementById("cardGrid"); g.innerHTML="";
+  CARDS.filter(function(c){return cardFilter==="Tout"||c.c===cardFilter;}).forEach(function(c){
+    var d=document.createElement("div"); d.className="flip";
+    d.innerHTML='<div class="flip-in"><div class="flip-face flip-front"><div class="tag">'+c.c+'</div><div class="q">'+c.q+'</div><div class="hint">Cliquer pour révéler →</div></div><div class="flip-face flip-back"><div class="tag">Réponse</div><div class="a">'+c.a+'</div></div></div>';
+    d.onclick=function(){ d.classList.toggle("flipped"); };
+    g.appendChild(d);
+  });
+}
+
+/* ===== QCM BANK (60) ===== */
+var QCM=[
+ {ch:"GNU/Linux",q:"Qui a initié le projet GNU et en quelle année ?",o:["Linus Torvalds, 1991","Richard Stallman, 1983","Andrew Tanenbaum, 1987","Ken Thompson, 1969"],c:1,e:"Le projet GNU a été lancé par Richard Stallman en 1983. Linus Torvalds a créé le noyau Linux en 1991."},
+ {ch:"GNU/Linux",q:"Qui a créé le noyau Linux ?",o:["Richard Stallman","Andrew Tanenbaum","Linus Torvalds","Dennis Ritchie"],c:2,e:"Linus Torvalds, étudiant finlandais, a annoncé son noyau (v0.02) le 5 octobre 1991."},
+ {ch:"GNU/Linux",q:"Combien de libertés définissent un logiciel libre ?",o:["2","3","4","5"],c:2,e:"4 libertés (0 à 3) : exécuter, étudier/adapter, redistribuer, améliorer & publier."},
+ {ch:"GNU/Linux",q:"Quelle affirmation est correcte ?",o:["Un logiciel open source est toujours libre","Un logiciel libre est toujours open source","Libre signifie forcément gratuit","Un logiciel propriétaire est open source"],c:1,e:"Libre ⇒ open source ; l'inverse est faux. Et libre ≠ gratuit."},
+ {ch:"GNU/Linux",q:"Que signifie l'acronyme GNU ?",o:["General New Unix","GNU's Not Unix","Global Network Utility","Great New Universe"],c:1,e:"GNU est un acronyme récursif : GNU's Not Unix."},
+ {ch:"GNU/Linux",q:"Exemple d'OS propriétaire de type Unix :",o:["GNU/Linux","Ubuntu","UNIX","Debian"],c:2,e:"UNIX est cité comme OS propriétaire ; GNU/Linux est l'exemple d'OS libre."},
+ {ch:"GNU/Linux",q:"L'interopérabilité repose sur :",o:["Protocoles standards + formats ouverts","Code fermé + licence payante","Matériel certifié uniquement","Un fabricant unique"],c:0,e:"Interopérabilité = protocoles standards + formats ouverts, favorisée par le logiciel libre."},
+ {ch:"Commandes",q:"L'interpréteur de commandes s'appelle :",o:["Le kernel","Le shell","Le terminal","Le prompt"],c:1,e:"Le shell interprète les commandes ; le terminal est la fenêtre, le prompt l'invite."},
+ {ch:"Commandes",q:"Quel est le shell par défaut sous GNU/Linux ?",o:["/bin/sh","/bin/csh","/bin/bash","/bin/ksh"],c:2,e:"bash (bourne again shell) est le shell par défaut."},
+ {ch:"Commandes",q:"Un prompt se terminant par # indique :",o:["Un utilisateur normal","Le super-utilisateur root","Une erreur","Un commentaire"],c:1,e:"$ pour un utilisateur normal, # pour root."},
+ {ch:"Commandes",q:"Où sont listés les interpréteurs disponibles ?",o:["/etc/passwd","/etc/shells","/bin/shells","/etc/shadow"],c:1,e:"Le fichier /etc/shells liste les shells installés."},
+ {ch:"Commandes",q:"Forme générale d'une commande :",o:["option nom argument","nom [options] [arguments]","argument nom option","[arguments] nom"],c:1,e:"Le nom est obligatoire ; options et arguments sont facultatifs."},
+ {ch:"Commandes",q:"Pour le manuel détaillé d'une commande :",o:["help cmd","cmd --help","man cmd","info uniquement"],c:2,e:"man cmd ouvre le manuel (on quitte avec q). --help donne une aide courte."},
+ {ch:"Fichiers",q:"Le répertoire racine est noté :",o:["~","/","root","."],c:1,e:"/ est la racine ; ~ = home, . = courant."},
+ {ch:"Fichiers",q:"Les fichiers de configuration se trouvent dans :",o:["/bin","/etc","/var","/dev"],c:1,e:"/etc contient les fichiers de configuration du système."},
+ {ch:"Fichiers",q:"Les répertoires personnels des utilisateurs :",o:["/usr","/root","/home","/var"],c:2,e:"/home/<login>. /root est le home du super-utilisateur."},
+ {ch:"Fichiers",q:"Le joker * remplace :",o:["Un seul caractère","Une chaîne de longueur variable, même vide","Exactement 3 caractères","Un chiffre"],c:1,e:"* = chaîne variable (même vide) ; ? = un seul caractère."},
+ {ch:"Fichiers",q:"Le joker ? remplace :",o:["Une chaîne quelconque","Un seul caractère quelconque","Une plage de caractères","Rien"],c:1,e:"? remplace un caractère unique quelconque."},
+ {ch:"Fichiers",q:"Quel descripteur correspond à l'entrée standard ?",o:["0","1","2","3"],c:0,e:"0 = entrée, 1 = sortie, 2 = erreur."},
+ {ch:"Fichiers",q:"La redirection > sur un fichier existant :",o:["Ajoute à la fin","Écrase le contenu","Refuse l'opération","Lit le fichier"],c:1,e:"> écrase (et crée si absent). >> ajoute à la fin."},
+ {ch:"Fichiers",q:"cut -d':' -f1 /etc/passwd affiche :",o:["Le 1er champ (login)","Toutes les colonnes","La 1re ligne","Les UID"],c:0,e:"-d définit le séparateur, -f1 le champ 1 (login)."},
+ {ch:"Fichiers",q:"wc -l compte :",o:["Les mots","Les caractères","Les lignes","Les fichiers"],c:2,e:"-l lignes, -w mots, -c caractères."},
+ {ch:"Fichiers",q:"Le tube | sert à :",o:["Rediriger vers un fichier","Faire de la sortie d'une commande l'entrée d'une autre","Commenter","Créer un fichier"],c:1,e:"cmd1 | cmd2 : la sortie de cmd1 devient l'entrée de cmd2."},
+ {ch:"Fichiers",q:"grep ^root /etc/passwd affiche les lignes :",o:["Contenant root","Commençant par root","Finissant par root","Sans root"],c:1,e:"^ ancre en début de ligne ; $ en fin ; -v inverse la sélection."},
+ {ch:"Fichiers",q:"Avant d'utiliser uniq, il faut :",o:["Compter les lignes","Trier le fichier (sort)","Crypter le fichier","Ne rien faire"],c:1,e:"uniq ne supprime que les doublons consécutifs : on trie d'abord."},
+ {ch:"Droits",q:"chmod 755 correspond à :",o:["rw-r--r--","rwxr-xr-x","rwxrwxrwx","r-xr-xr-x"],c:1,e:"7=rwx, 5=r-x, 5=r-x."},
+ {ch:"Droits",q:"Quelle valeur octale a le droit r ?",o:["1","2","4","7"],c:2,e:"r=4, w=2, x=1."},
+ {ch:"Droits",q:"Le umask par défaut est :",o:["000","022","077","755"],c:1,e:"022 par défaut."},
+ {ch:"Droits",q:"Avec umask 022, un nouveau fichier a les droits :",o:["666","755","644","640"],c:2,e:"666 dont on retire 022 → 644."},
+ {ch:"Droits",q:"Avec umask 022, un nouveau répertoire a les droits :",o:["777","755","700","644"],c:1,e:"777 dont on retire 022 → 755."},
+ {ch:"Droits",q:"Pour supprimer un fichier, il faut le droit :",o:["r sur le fichier","x sur le fichier","w sur le répertoire","r sur le répertoire"],c:2,e:"C'est le droit w sur le répertoire conteneur qui contrôle la suppression."},
+ {ch:"Droits",q:"Sur un répertoire, le droit x permet :",o:["De le lister","D'y accéder avec cd","De le supprimer","De le copier"],c:1,e:"x = traverser/accéder (cd) ; r = lister (ls)."},
+ {ch:"Droits",q:"Qui peut changer le propriétaire d'un fichier (chown) ?",o:["Tout utilisateur","Le propriétaire","Seulement root","Le groupe"],c:2,e:"Seul root change le propriétaire ; un utilisateur peut changer le groupe s'il en est membre."},
+ {ch:"Liens",q:"L'inode contient :",o:["Le nom du fichier","Les méta-données sauf le nom","Uniquement le contenu","Le chemin complet"],c:1,e:"L'inode contient droits, dates, UID/GID, taille, compteur de liens… mais PAS le nom (table répertoire)."},
+ {ch:"Liens",q:"Un lien physique (hard link) :",o:["Crée un nouvel inode","Partage le même inode","Peut viser un répertoire","Traverse les partitions"],c:1,e:"Un hard link = nouveau nom sur le MÊME inode. Impossible vers un répertoire ou une autre partition."},
+ {ch:"Liens",q:"Un lien symbolique se crée avec :",o:["ln src dst","ln -s src dst","cp -s src dst","link -h"],c:1,e:"ln -s crée un lien symbolique (nouvel inode contenant un chemin)."},
+ {ch:"Liens",q:"Si on supprime la cible d'un lien symbolique :",o:["Le lien est mis à jour","Le lien pointe dans le vide","Le contenu reste accessible","Rien ne change"],c:1,e:"Le lien symbolique pointe dans le vide. Pour un hard link, le contenu reste tant que le compteur > 1."},
+ {ch:"Liens",q:"Le compteur de liens passe à 2 après :",o:["touch file","ln file file2","ln -s file file2","cp file file2"],c:1,e:"ln (hard link) incrémente le compteur ; ln -s crée un nouvel inode (compteur reste 1)."},
+ {ch:"Processus",q:"PID désigne :",o:["Le n° du père","Le n° unique du processus","Le n° du groupe","La priorité"],c:1,e:"PID = identifiant du processus ; PPID = celui du père."},
+ {ch:"Processus",q:"Pour lancer une commande en arrière-plan :",o:["Ajouter & à la fin","Préfixer par bg","Ajouter |","Préfixer par #"],c:0,e:"cmd & lance en tâche de fond ; le prompt revient aussitôt."},
+ {ch:"Processus",q:"Ctrl+Z sur un processus :",o:["Le tue","Le suspend (SIGSTOP)","Le relance","L'ignore"],c:1,e:"Ctrl+Z envoie SIGSTOP (n°19) ; SIGCONT (18) le reprend."},
+ {ch:"Processus",q:"Le signal SIGKILL porte le numéro :",o:["1","9","15","19"],c:1,e:"SIGKILL = 9 (arrêt forcé)."},
+ {ch:"Processus",q:"Un processus zombie est :",o:["Un processus actif","Un fils terminé non récupéré par son père","Un processus de root","Un processus en swap"],c:1,e:"Le fils est mort mais occupe encore une entrée dans la table tant que le père n'a pas traité SIGCHLD."},
+ {ch:"Processus",q:"fork() retourne 0 :",o:["Dans le père","Dans le fils","En cas d'erreur","Jamais"],c:1,e:"0 dans le fils ; le PID du fils (>0) dans le père ; -1 si erreur."},
+ {ch:"Processus",q:"Quelle commande liste les processus ?",o:["ls","ps","jobs","pid"],c:1,e:"ps (process status) ; pstree affiche l'arborescence."},
+ {ch:"Processus",q:"wait() permet :",o:["De créer un fils","Au père d'attendre la fin d'un fils","De tuer un fils","De dormir"],c:1,e:"wait récupère la fin du fils et évite les zombies."},
+ {ch:"Processus",q:"Qui récupère les zombies et adopte les orphelins ?",o:["root","init","bash","kill"],c:1,e:"Le processus init (PID 1)."},
+ {ch:"Utilisateurs",q:"La liste des utilisateurs est dans :",o:["/etc/group","/etc/passwd","/etc/shadow","/etc/users"],c:1,e:"/etc/passwd, lisible par tous, 7 champs."},
+ {ch:"Utilisateurs",q:"Combien de champs dans /etc/passwd ?",o:["4","5","7","9"],c:2,e:"7 : login:x:UID:GID:commentaire:home:shell."},
+ {ch:"Utilisateurs",q:"L'UID du super-utilisateur root est :",o:["1","100","0","1000"],c:2,e:"root a toujours l'UID 0."},
+ {ch:"Utilisateurs",q:"Les mots de passe cryptés sont stockés dans :",o:["/etc/passwd","/etc/shadow","/etc/group","/etc/crypt"],c:1,e:"/etc/shadow, lisible par root uniquement (9 champs)."},
+ {ch:"Utilisateurs",q:"Supprimer un utilisateur ET son répertoire personnel :",o:["userdel user","userdel -r user","usermod -r user","rm -r user"],c:1,e:"userdel -r supprime aussi le home."},
+ {ch:"Utilisateurs",q:"La commande su sans argument bascule vers :",o:["L'utilisateur précédent","root","Personne","Le groupe"],c:1,e:"su sans utilisateur = root (mot de passe requis)."},
+ {ch:"Scripts",q:"La première ligne d'un script bash doit être :",o:["#bin/bash","#!/bin/bash","!/bin/bash","bash!"],c:1,e:"Le shebang #!/bin/bash indique l'interpréteur."},
+ {ch:"Scripts",q:"$# contient :",o:["Le nom du script","Le nombre de paramètres","La liste des paramètres","Le 1er paramètre"],c:1,e:"$# = nombre de paramètres ; $* = liste ; $0 = nom ; $1 = 1er."},
+ {ch:"Scripts",q:"Pour tester l'égalité de deux nombres :",o:["=","-eq","==","eq"],c:1,e:"-eq compare des nombres ; = compare des chaînes."},
+ {ch:"Scripts",q:"test -d $var est vrai si :",o:["$var est un fichier ordinaire","$var est un répertoire","$var existe","$var est vide"],c:1,e:"-d : vrai si c'est un répertoire ; -f : fichier ordinaire ; -e : existe."},
+ {ch:"Scripts",q:"Dans expr, la multiplication s'écrit :",o:["*","x","\\*","mul"],c:2,e:"On échappe l'étoile : expr 5 \\* 3. Sinon le shell l'interprète comme un joker."},
+ {ch:"Scripts",q:"La boucle « tant que » s'écrit :",o:["for","while","case","until seulement"],c:1,e:"while cmd_test ; do ... ; done s'exécute tant que le test renvoie 0 (vrai)."},
+ {ch:"Scripts",q:"Affectation correcte d'une variable :",o:["x = 5","x=5","x =5","set x 5"],c:1,e:"Aucun espace autour du = : x=5."}
+];
+
+/* ===== QUIZ ENGINE ===== */
+var quizCount=20, quizSet=[], quizAnswered={}, quizScore=0;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function buildQuiz(){
+  quizSet=shuffle(QCM).slice(0,quizCount);
+  quizAnswered={}; quizScore=0;
+  document.getElementById("quizResult").style.display="none";
+  renderQuiz();
+  updateProgress();
+}
+function renderQuiz(){
+  var box=document.getElementById("quizBox"); box.innerHTML="";
+  var keys=["A","B","C","D"];
+  quizSet.forEach(function(item,qi){
+    var card=document.createElement("div"); card.className="q-card";
+    var opts="";
+    item.o.forEach(function(op,oi){
+      opts+='<div class="opt" data-q="'+qi+'" data-o="'+oi+'"><span class="key">'+keys[oi]+'</span><span>'+op+'</span></div>';
+    });
+    card.innerHTML='<div class="q-meta"><span class="q-num">Q'+(qi+1)+'</span><span class="q-chap">'+item.ch+'</span></div>'+
+      '<div class="q-text">'+item.q+'</div><div class="q-opts">'+opts+'</div>'+
+      '<div class="explain" id="exp-'+qi+'"></div>';
+    box.appendChild(card);
+  });
+  box.querySelectorAll(".opt").forEach(function(el){
+    el.onclick=function(){ answer(parseInt(el.dataset.q),parseInt(el.dataset.o)); };
+  });
+}
+function answer(qi,oi){
+  if(quizAnswered.hasOwnProperty(qi)) return;
+  quizAnswered[qi]=oi;
+  var item=quizSet[qi];
+  var opts=document.querySelectorAll('.opt[data-q="'+qi+'"]');
+  opts.forEach(function(el){
+    el.classList.add("locked");
+    var o=parseInt(el.dataset.o);
+    if(o===item.c) el.classList.add("correct");
+    else if(o===oi) el.classList.add("wrong");
+  });
+  var good=(oi===item.c);
+  if(good) quizScore++;
+  var exp=document.getElementById("exp-"+qi);
+  exp.innerHTML='<span class="verdict '+(good?"ok":"ko")+'">'+(good?"✓ Correct":"✗ Faux")+'</span>'+
+    (good?"":"La bonne réponse est <b>"+["A","B","C","D"][item.c]+"</b>. ")+item.e;
+  exp.classList.add("show");
+  updateProgress();
+  if(Object.keys(quizAnswered).length===quizSet.length) showResult();
+}
+function updateProgress(){
+  var done=Object.keys(quizAnswered).length, tot=quizSet.length;
+  document.getElementById("qpFill").style.width=(tot?(done/tot*100):0)+"%";
+  document.getElementById("qpText").textContent=done+" / "+tot;
+}
+function showResult(){
+  var tot=quizSet.length, pct=Math.round(quizScore/tot*100);
+  var msg,sub;
+  if(pct>=90){msg="Excellent ! 🏆";sub="Tu maîtrises le cours, prêt pour l'examen.";}
+  else if(pct>=70){msg="Très bien 👏";sub="Solide. Revois les quelques points manqués.";}
+  else if(pct>=50){msg="Pas mal 💪";sub="Reprends les fiches des chapitres faibles.";}
+  else{msg="À retravailler 📚";sub="Relis le résumé et refais le QCM.";}
+  var r=document.getElementById("quizResult");
+  r.innerHTML='<div class="score">'+quizScore+'/'+tot+'</div><div class="msg">'+msg+'</div><div class="sub">'+pct+'% — '+sub+'</div>'+
+    '<div class="result-actions"><button class="btn btn-primary" onclick="buildQuiz();document.getElementById(\'qcm\').scrollIntoView({behavior:\'smooth\'})">↺ Nouveau QCM</button><a class="btn btn-ghost" href="#resume">Revoir le cours</a></div>';
+  r.style.display="block";
+}
+document.getElementById("countSeg").querySelectorAll("button").forEach(function(b){
+  b.onclick=function(){
+    document.getElementById("countSeg").querySelectorAll("button").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active");
+    quizCount=parseInt(b.dataset.n);
+    buildQuiz();
+  };
+});
+document.getElementById("restartQuiz").onclick=function(){buildQuiz();};
+buildQuiz();
+
+/* ===== EXERCISES : reveal + filter ===== */
+document.querySelectorAll(".reveal-btn").forEach(function(b){
+  b.onclick=function(){
+    var cor=b.nextElementSibling;
+    var open=cor.classList.toggle("show");
+    b.textContent=(open?"▾ Masquer la correction":"▸ Afficher la correction");
+  };
+});
+(function(){
+  var fb=document.getElementById("exFilter");
+  fb.querySelectorAll(".chip").forEach(function(ch){
+    ch.onclick=function(){
+      fb.querySelectorAll(".chip").forEach(function(c){c.classList.remove("active");});
+      ch.classList.add("active");
+      var f=ch.dataset.filter;
+      document.querySelectorAll("#exList .ex-item").forEach(function(it){
+        it.style.display=(f==="all"||it.dataset.theme===f)?"":"none";
+      });
+    };
+  });
+})();
+
+/* ===== NAV active highlight ===== */
+(function(){
+  var links=document.querySelectorAll(".nav-links a");
+  var secs=[].map.call(links,function(l){return document.querySelector(l.getAttribute("href"));});
+  if(!("IntersectionObserver" in window)) return;
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        var id="#"+en.target.id;
+        links.forEach(function(l){l.style.color=(l.getAttribute("href")===id)?"var(--text)":"";l.style.background=(l.getAttribute("href")===id)?"var(--hair)":"";});
+      }
+    });
+  },{rootMargin:"-45% 0px -50% 0px"});
+  secs.forEach(function(s){if(s)obs.observe(s);});
+})();
+</script>
+</body>
+</html>
+
+
+
+
+                                                                                                                                                                                                                                                                                                                   
